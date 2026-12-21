@@ -193,6 +193,21 @@ def main():
         copy_w = min(rendered_w, width - x)
         canvas[y:y + copy_h, x:x + copy_w] = rendered[:copy_h, :copy_w]
 
+                # Add custom name to the ASCII animation
+        custom_name = "sangita_bhoi"
+
+        if custom_name:
+            cv2.putText(
+                canvas,
+                custom_name,
+                (30, height - 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                1,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA
+            )
+
         writer.write(canvas)
         frame_number += 1
 
